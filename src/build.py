@@ -1,0 +1,3 @@
+p=open('page.html',encoding='utf8').read()
+for k,f in [('DATA','data.js'),('DES','desarrollo.js'),('ORAL','oral.js'),('FIGS','figs.js'),('APP','app.js')]: p=p.replace(f'/*{k}*/',open(f,encoding='utf8').read())
+open('../index.html','w',encoding='utf8').write(p);print(len(p))

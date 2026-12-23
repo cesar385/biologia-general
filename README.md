@@ -1,0 +1,19 @@
+# Biología general, examen libre
+
+Plan de estudio interactivo para rendir Biología general como estudiante libre: cinco ejes del programa, 44 temas desarrollados, mapas mentales, 26 láminas con gráfico mudo, cuestionarios, simulacro escrito y guion para la exposición oral.
+
+- `index.html`: la página completa. Se abre con doble clic, sin instalar nada.
+- `biologia-general-contenidos.pdf`: el mismo contenido para leer o imprimir.
+- `src/`: los archivos de origen.
+
+Las páginas citadas corresponden al PDF del Curtis usado para estudiar, que no está incluido en este repositorio.
+
+## Modificar el contenido
+
+Los textos están en `src/desarrollo.js`; los resúmenes, cuestionarios y sesiones, en `src/data.js`; la exposición oral, en `src/oral.js`.
+
+```
+cd src
+python3 build.py    # genera index.html
+python3 mkpdf.py    # genera el PDF (necesita Playwright con Chromium y pdftotext)
+```

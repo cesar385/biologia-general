@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Biología general libre</title>
+<meta name="claude:search" content="Plan de estudio interactivo de Biología general para rendir el examen libre, con el Curtis como libro principal. Tiene un cronograma que se reacomoda según la fecha de examen, el desarrollo completo de cada tema para leer, mapas mentales, láminas que se convierten en gráficos mudos, cuestionarios, simulacro escrito y un armador de exposición oral de dos unidades con tiempos. Colores rosa y violeta de preparado histológico.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0f33);--ink:light-dark(#2a1650,#f6eefc);--mut:light-dark(#67587f,#bfb0d6);--pink:light-dark(#fbd3de,#4c2349);--soft:light-dark(#fdeef3,#2a1946);--deep:light-dark(#3b1d73,#12092a);--line:light-dark(#dccde8,#4a3570);--vio:light-dark(#5b2fa8,#c9a9ff);--on:light-dark(#fff,#1b0f33);--ok:light-dark(#1f7a4d,#7fdca6);--no:light-dark(#b8283a,#ff9aa5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+p{margin:.5em 0;max-width:68ch}ul{padding-left:1.15em;margin:.5em 0}li{margin:.35em 0;max-width:70ch}[hidden]{display:none!important}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}.mut{color:var(--mut)}.sm{font-size:14.5px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--vio);background:none;color:var(--vio);font-weight:600}button.go,button[aria-pressed=true]{background:var(--vio);color:var(--on)}
+input,textarea{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;font-size:16px;width:100%}:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);display:flex;gap:4px;padding:6px max(5vw,16px)}nav a{flex:none;color:#f0e4ff;text-decoration:none;padding:9px 13px;border-radius:9px;font-weight:600;font-size:15.5px}nav a[aria-current]{background:#fbd3de;color:#2a1650}
+</style>
+<nav class="scroll" aria-label="Secciones"><a href="#plan">Plan</a><a href="#eje-1">Eje I</a><a href="#eje-2">Eje II</a><a href="#eje-3">Eje III</a><a href="#eje-4">Eje IV</a><a href="#eje-5">Eje V</a><a href="#laminas">Láminas</a><a href="#examen">Examen</a></nav>
+<main>
+<section id="v-plan">
+<style>
+#hero{background:var(--pink)}#hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center}h1{font-size:clamp(34px,5vw,52px);font-weight:800}#hero svg{width:100%;display:block;max-height:430px}
+#hero label{font-weight:600;font-size:15px;display:block}.bar{height:14px;border-radius:9px;background:light-dark(#fff,#1b0f33);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--vio);border-radius:9px}
+#dias button{min-width:44px;padding:6px 8px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+@media(max-width:680px){#hero .in{grid-template-columns:minmax(0,1fr)}#hero .pic{order:-1;max-height:210px;overflow:hidden}#hero .pic svg{margin-top:-30px}}
+</style>
+<div id="hero" class="band"><div class="in"><div><h1>Biología general, examen libre</h1><p>Los cinco ejes del programa de la cátedra, con las páginas exactas de tu PDF del Curtis.</p>
+<div class="two"><label for="fIni">Empiezo el<input type="date" id="fIni"></label><label for="fEx">Rindo el<input type="date" id="fEx"></label></div>
+<div class="sm" style="font-weight:600;margin-bottom:6px">Días en que estudio</div><div class="row" id="dias" style="gap:6px"></div>
+<div id="res" style="margin-top:16px" aria-live="polite"></div></div><div class="pic" id="heroPic"></div></div></div>
+<style>
+.ses{display:grid;grid-template-columns:44px 104px minmax(0,1fr) 190px;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:start}.ses b{font-size:17.5px}.ses input{width:26px;height:26px;min-height:0;margin:2px 8px;accent-color:var(--vio)}.ses.ok .tx{opacity:.6}.ses.ok b{text-decoration:line-through}.hoy{background:var(--soft)}.ses a,.lk{color:var(--vio);font-weight:600}
+@media(max-width:680px){.ses{grid-template-columns:40px minmax(0,1fr);gap:4px 10px}.ses>*{grid-column:2}.ses>input{grid-column:1;grid-row:1/4}}
+#cond{background:var(--soft)}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+</style>
+<div class="band"><div class="in"><h2>Tu cronograma</h2><p>Marcá lo que terminás. Lo pendiente se reparte solo entre hoy y el día anterior al examen, así que si te atrasás no hay que rehacer nada. El orden no es el del programa: la célula va antes que la genética porque Mendel se entiende mejor después de la meiosis.</p><div class="row"><button id="bPend" aria-pressed="false">Ver solo lo pendiente</button></div><div id="lista" style="margin-top:16px"></div></div></div>
+<div id="cond" class="band"><div class="in"><h2>Antes de empezar</h2><div class="cols" style="margin-top:18px">
+<div><h3>Qué te van a tomar</h3><p>Como estudiante libre rendís <b>todos</b> los contenidos de la planificación, <b>por escrito y oral</b>. La planificación es de 2020 y sus versiones no coinciden del todo, así que este plan reúne los temas de todas, incluidos los que solo están en la presentación: biólogos argentinos e impacto humano.</p><p>Confirmá con la cátedra que el programa siga vigente, si el escrito es eliminatorio y cuánto descanso hay hasta el oral.</p><p>En el oral exponés <b>dos unidades a elección</b> y las relacionás con las demás, durante una hora y media o dos. El guion se arma en la sección Examen.</p></div>
+<div><h3>Cómo es tu PDF del Curtis</h3><p>Las páginas que cito son <b>las del PDF</b>, no las impresas. La tapa y la introducción son de la 7.ª edición, pero los 55 capítulos son un resumen web con otra numeración.</p><ul><li>Hay partes repetidas que podés saltear: p. 23–29, 55–72 y 311–316.</li><li>El glosario empieza en la p. 843.</li><li>La cátedra cita <i>Invitación a la Biología</i>, otro libro de Curtis: buscá por tema, no por número de capítulo.</li></ul></div>
+<div><h3>Cómo usar cada sesión</h3><ul><li><b>Leé</b> las páginas indicadas con una pregunta en mente.</li><li><b>Cerrá el libro</b> y escribí lo que recuerdes.</li><li><b>Completá el gráfico mudo</b> y corregilo.</li><li><b>Explicalo en voz alta</b> en dos minutos: la mitad de tu examen es oral.</li><li><b>Volvé</b> a las preguntas falladas dos o tres días después.</li></ul></div></div>
+<h3 style="margin-top:28px">Pasar tu avance a otro dispositivo</h3><p>El avance queda guardado en este navegador. Para llevarlo a otro, copiá el código y pegalo allá.</p><div class="row"><button id="bCopy">Copiar mi código</button><label for="cod" style="flex:1 1 220px"><input id="cod" placeholder="Pegá un código acá" aria-label="Código de avance"></label><button id="bLoad">Cargar</button><span id="codMsg" role="status" class="sm"></span></div></div></div>
+</section>
+<style>
+.head{background:var(--pink)}.falta{border:2px dashed var(--vio);border-radius:12px;padding:12px 16px;margin-top:18px;max-width:80ch}.tema{display:grid;grid-template-columns:260px minmax(0,1fr);gap:8px 36px;padding:26px 0;border-top:2px solid var(--line)}.tema:first-of-type{border:0}.lee p{margin:0 0 .9em;max-width:70ch;font-size:17.5px;line-height:1.65}.rep{background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:6px;max-width:80ch}#idx a{display:inline-block;padding:7px 0;color:var(--vio);font-weight:600}.pg{color:var(--mut);font-size:15px;margin-top:6px}.ojo{background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:10px;max-width:72ch}
+@media(max-width:760px){.tema{grid-template-columns:minmax(0,1fr)}}
+.map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);gap:18px 56px;align-items:center;margin-top:22px}.map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.map .root{grid-column:2;grid-row:1/4;background:var(--deep);color:#fff;border-radius:50%;aspect-ratio:1;display:grid;place-items:center;text-align:center;font:700 22px/1.15 Gabarito,sans-serif;padding:16px;position:relative}
+.ram{position:relative;background:var(--bg);border-radius:14px;border:3px solid var(--c);padding:0 14px 10px}.ram button{border:0;color:inherit;padding:6px 0;width:100%;text-align:left;font:700 18px Gabarito,sans-serif}.ram ul{list-style:none;padding:0;margin:0}.ram li{margin:0;padding:4px 0;border-top:1px solid var(--line);font-size:15.5px}.ram.tap ul{filter:blur(7px);user-select:none}
+@media(max-width:760px){.map{grid-template-columns:minmax(0,1fr);gap:14px;padding-left:26px}.map .root{grid-column:1;grid-row:auto;border-radius:16px;aspect-ratio:auto;margin-left:-26px}.map .ram{grid-column:1!important;grid-row:auto!important}}
+.fig{border-top:2px solid var(--line);padding:24px 0}.lam{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;margin-top:14px;align-items:start}.lam svg{width:100%;display:block;background:#fffafc;border-radius:14px;font-family:Figtree,system-ui,sans-serif}.lam ol{list-style:none;margin:0;padding:0}.lam li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;margin:0;padding:7px 6px;border-radius:8px;font-size:15.5px}.lam li.on{background:var(--pink)}.nn{width:26px;height:26px;border-radius:50%;background:var(--vio);color:var(--on);display:grid;place-items:center;font-size:14px;font-weight:700}.num{cursor:pointer}
+.lam input{padding:6px 10px}.lam li.si input{border-color:var(--ok)}.lam li.mal input{border-color:var(--no)}.fb{font-size:14px;font-weight:600}.si .fb{color:var(--ok)}.mal .fb{color:var(--no)}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chips button{min-height:44px;padding:4px 11px;font-size:14.5px;border-width:1.5px}
+@media(max-width:860px){.lam{grid-template-columns:minmax(0,1fr)}}
+.alt{background:var(--soft)}.preg{padding:18px 0;border-top:1px solid var(--line)}.preg>b{display:block;max-width:70ch;font-size:17.5px}.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.ops button{text-align:left;font-weight:500;color:var(--ink);border-color:var(--line);background:var(--bg)}.ops button.si{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok);font-weight:700}.ops button.mal{border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no);text-decoration:line-through}.ops button:disabled{cursor:default}@media(max-width:600px){.ops{grid-template-columns:minmax(0,1fr)}}
+textarea{min-height:120px;margin-top:10px;resize:vertical}.chk label{display:flex;gap:10px;padding:5px 0;align-items:flex-start}.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--vio)}
+</style>
+<section id="v-eje" hidden></section>
+<section id="v-lam" hidden><div class="band head"><div class="in"><h2>Todas las láminas</h2><p>Estudiá primero la lámina con nombres y después pasala a gráfico mudo. Se aceptan sinónimos y no importan las tildes. Son dibujos esquemáticos: no respetan la escala.</p><div class="row" id="filtro"></div></div></div><div class="band"><div class="in" id="galeria"></div></div></section>
+<section id="v-ex" hidden>
+<style>.bol{background:var(--deep);color:#fff;border-radius:18px;padding:26px;margin-top:16px;max-width:820px}.bol .sm{color:#d9c8f0}.bol h3{font-size:27px}.reloj{font:700 34px Gabarito,sans-serif;font-variant-numeric:tabular-nums}</style>
+<div class="band head"><div class="in"><h2>Simulacro de examen</h2><p>Rendís escrito y oral el mismo día, el 1 de marzo de 2027. En el oral exponés dos unidades a elección, durante una hora y media o dos horas, y las relacionás con el resto del programa.</p></div></div>
+<style>.gb{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 24px;padding:16px 12px;border-top:1px solid var(--line)}.gm{font:700 18px Gabarito,sans-serif}.gb p{margin:.3em 0}select{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:10px;min-height:44px;padding:8px 10px;width:100%;font-size:16px}.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}.tres label{font-weight:600;font-size:15px}@media(max-width:600px){.gb{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="band"><div class="in"><h2>Oral: tu exposición</h2><p>Elegí dos unidades y la página arma el guion con tiempos, esquemas y relaciones. Te sugiero <b>célula y evolución</b>: tienen contenido de sobra para dos horas y son las que más fácil se conectan con las demás.</p>
+<div class="tres"><label for="orA">Primera unidad<select id="orA"></select></label><label for="orB">Segunda unidad<select id="orB"></select></label><label for="orT">Duración<select id="orT"><option value="90">1 hora 30 minutos</option><option value="120">2 horas</option></select></label></div>
+<div class="row" style="margin-bottom:16px"><button class="go" id="bEn">Empezar ensayo</button><b id="enR" style="font-variant-numeric:tabular-nums"></b></div><div id="guion"></div></div></div>
+<div class="band alt"><div class="in"><h2>Oral: preguntas del tribunal</h2><p>Pueden preguntarte sobre cualquier eje. Sacá una bolilla, respondé en dos o tres minutos y después mirá los puntos clave.</p><div class="row"><button class="go" id="bBol">Sacar una bolilla</button><button id="bVer">Ver los puntos clave</button></div><div class="bol" id="bol"></div></div></div>
+<div class="band"><div class="in"><h2>Escrito</h2><p>Una pregunta a desarrollar por eje y diez de opción múltiple al azar. El formato y los 90 minutos son una suposición: confirmalos con la cátedra.</p><div class="row"><button class="go" id="bSim">Armar un examen nuevo</button><button id="bRel">Iniciar reloj</button><span class="reloj" id="reloj">90:00</span></div><div id="sim" style="margin-top:20px"></div></div></div>
+</section></main>
+<script>
+/*DATA*/
+/*DES*/
+/*ORAL*/
+/*FIGS*/
+/*APP*/
+</script></body></html>
