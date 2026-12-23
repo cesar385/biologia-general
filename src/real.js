@@ -1,0 +1,10 @@
+/* Vistas realistas: imágenes 3D propias, hechas con Blender. Comparten coordenadas con los esquemas. */
+FIGS.adn3={t:'Doble hélice del ADN (modelo 3D)',L:[['l',60,355,60,'Azúcar-fosfato',['esqueleto','esqueleto azucar fosfato','esqueleto de azucar y fosfato','azucar y fosfato','columna de azucar y fosfato'],'Esqueleto externo de cada cadena.'],['l',208,450,208,'Surco mayor',[],'Espacio ancho; allí se unen muchas proteínas reguladoras.'],['l',373,450,373,'Surco menor',[],'Espacio angosto entre las cadenas.'],['r',62,500,62,'Par G-C',['guanina citosina','guanina y citosina','g c','c g'],'Verde y celeste: tres puentes de hidrógeno.'],['r',200,530,200,'Cadena antiparalela',['cadena complementaria','cadenas antiparalelas'],'Corre en sentido opuesto a la otra.'],['r',335,500,335,'Par A-T',['adenina timina','adenina y timina','a t','t a'],'Rojo y amarillo: dos puentes de hidrógeno.']]};
+EJES[3].figs.splice(EJES[3].figs.indexOf('adn'),0,'adn3');
+/* textos que van sobre la imagen y no son respuestas */
+const SOBRE={endo:()=>Tx(452,232,'bacteria aeróbica',13)+Tx(446,470,'cianobacteria',13),miller:()=>Tx(540,186,'CH₄ NH₃ H₂',17),fago:()=>Tx(450,490,'superficie de la bacteria',15),membrana:()=>Tx(450,60,'medio extracelular',16)+Tx(450,470,'citosol',16),sintesis:()=>Tx(610,60,'núcleo',15)+Tx(600,470,'citoplasma',15),homol:()=>['humano','perro','murciélago','ballena'].map((t,i)=>Tx([292,396,510,614][i],490,t,16)).join('')};
+const real=id=>`<image href="${IMG[id]}" x="200" y="10" width="500" height="500"/>${SOBRE[id]?SOBRE[id]():''}`;
+const fondo=(id,esq)=>IMG[id]&&!(esq&&FIGS[id].d)?real(id):FIGS[id].d();
+/* flechas que cambian de lugar en la vista realista: {lámina:{rótulo:[x,y]}} */
+const POS={cromo:{'Locus de un gen':[400,270]},mito:{'Matriz':[352,330]},miller:{'Compuestos orgánicos':[522,401]},osmosis:{'Lisis':[300,236],'Crenación':[600,236]},proca:{'Ribosomas 70S':[343,329]},vegetal:{'Aparato de Golgi':[378,427]},membrana:{'Glucolípido':[268,180]}};
+const puntos=(id,esq)=>FIGS[id].L.map(l=>{const p=IMG[id]&&!(esq&&FIGS[id].d)&&POS[id]&&POS[id][l[4]];return p?[l[0],l[1],p[0],p[1],...l.slice(4)]:l});

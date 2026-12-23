@@ -10,7 +10,7 @@ svg{font-family:Inter,Arial,sans-serif}.lam{break-inside:avoid;border-top:1pt so
 .q{break-inside:avoid;border-top:.7pt solid #dccde8;padding:7pt 0}.ops{display:grid;grid-template-columns:1fr 1fr;gap:2pt 14pt;margin-top:3pt}.pts{display:grid;grid-template-columns:1fr 1fr;gap:2pt 14pt;margin-top:4pt;font-size:10pt}.r{margin:4pt 0;break-inside:avoid}.r span{color:#67587f}
 .tapa{height:262mm;background:#fbd3de;border-radius:10pt;padding:22mm 16mm;display:flex;flex-direction:column}.tapa h1{font-size:38pt}.tapa p{font-size:14pt;max-width:120mm}.tapa svg{width:100%;margin-top:auto}
 .toc a{display:flex;justify-content:space-between;color:inherit;text-decoration:none;font-weight:700;border-bottom:.7pt solid #dccde8;padding:4.5pt 0}.toc h1{margin-bottom:8pt}.toc a.s{font-weight:400;padding:2.6pt 0 2.6pt 14pt}.toc em{font-style:normal}.plan td:first-child{white-space:nowrap}.plan{font-size:9pt}.plan td{padding:2.4pt 5pt}.plan td:last-child{width:92pt}'''
-js=open('data.js').read()+open('desarrollo.js').read()+open('oral.js').read()+open('figs.js').read()+open('figs2.js').read(); O='../biologia-general-contenidos.pdf'
+js=open('data.js').read()+open('desarrollo.js').read()+open('oral.js').read()+open('figs.js').read()+open('figs2.js').read()+open('img.js').read()+open('real.js').read(); O='../biologia-general-contenidos.pdf'
 def html(pg): return f'<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Biología general, examen libre</title><style>{css}</style><body><script>window.PG={json.dumps(pg)};{js}{open("print.js").read()}</script></body></html>'
 async def m():
   async with P() as p:

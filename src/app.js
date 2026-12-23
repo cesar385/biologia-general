@@ -20,19 +20,19 @@ const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i+
 const nom=l=>l[4].replace('|',' ');
 const acierta=(id,l,v)=>{if(FIGS[id].cs)return v.trim()===l[4]||(v.trim()!==''&&l[5].includes(norm(v)));const n=norm(v);if(!n)return false;return [nom(l),...l[5]].some(a=>{a=norm(a);return n===a||(a.length>5&&n[0]===a[0]&&lev(n,a)<=(a.length>10?2:1))})};
 const dibujo=(id,mudo,ch)=>{const f=FIGS[id],r=ch?19:14,z=ch?21:15;
- return `<svg viewBox="${ch?'196 10 508 500':'-35 10 970 500'}" role="img" aria-label="${mudo?'Gráfico mudo':'Lámina'}: ${esc(f.t)}">${DEF}${f.d()}${f.L.map((l,i)=>{const c=l[0]==='c',x=c?l[2]:l[0]==='l'?218:682,y=c?l[3]:l[1],w=l[7]==='w';
+ return `<svg viewBox="${ch?'196 10 508 500':'-35 10 970 500'}" role="img" aria-label="${mudo?'Gráfico mudo':'Lámina'}: ${esc(f.t)}">${DEF}${fondo(id,esq[id])}${puntos(id,esq[id]).map((l,i)=>{const c=l[0]==='c',x=c?l[2]:l[0]==='l'?218:682,y=c?l[3]:l[1],w=l[7]==='w';
  return `<g class="num" data-n="${i}">${c?'':`<path d="M${x} ${y}L${l[2]} ${l[3]}" stroke="${K.w}" stroke-width="5"/><path d="M${x} ${y}L${l[2]} ${l[3]}" stroke="${K.ink}" stroke-width="2"/><circle cx="${l[2]}" cy="${l[3]}" r="4" fill="${K.ink}"/>`}<circle cx="${x}" cy="${y}" r="${r}" fill="${K.ink}" stroke="${K.w}" stroke-width="2"/><text x="${x}" y="${y+z*.35}" text-anchor="middle" font-size="${z}" font-weight="700" fill="#fff">${i+1}</text>${mudo||(ch&&!c)?'':c?l[4].split('|').map((t,j)=>`<text x="${x}" y="${y+r+17+j*17}" text-anchor="middle" font-size="${ch?18:16}" font-weight="700" fill="${w?'#fff':K.ink}">${t}</text>`).join(''):`<text x="${l[0]==='l'?x-21:x+21}" y="${y+6}" text-anchor="${l[0]==='l'?'end':'start'}" font-size="17" font-weight="600" fill="${K.ink}">${nom(l)}</text>`}</g>`}).join('')}</svg>`};
-const modo={},banco={},foco={};
+const esq={},modo={},banco={},foco={};
 const figHTML=id=>`<div class="fig" data-fig="${id}"></div>`;
 const pinta=el=>{const id=el.dataset.fig,f=FIGS[id],m=modo[id]||'l',ch=el.clientWidth<620,ans=S.mudo[id]=S.mudo[id]||{},cor=banco[id+'c'];
- el.innerHTML=`<div class="row" style="justify-content:space-between"><h3>${f.t}</h3><div class="row"><button data-m="l" aria-pressed="${m==='l'}">Lámina</button><button data-m="m" aria-pressed="${m==='m'}">Gráfico mudo</button></div></div><div class="lam"><div class="dib">${dibujo(id,m==='m',ch)}</div><div>${m==='l'?`<ol>${f.L.map((l,i)=>`<li data-i="${i}"><span class="nn">${i+1}</span><span><b>${nom(l)}.</b> ${l[6]}</span></li>`).join('')}</ol>`:
+ el.innerHTML=`<div class="row" style="justify-content:space-between"><h3>${f.t}</h3><div class="row">${IMG[id]&&f.d?`<button data-e="1">${esq[id]?'Ver realista':'Ver esquema'}</button>`:''}<button data-m="l" aria-pressed="${m==='l'}">Lámina</button><button data-m="m" aria-pressed="${m==='m'}">Gráfico mudo</button></div></div><div class="lam"><div class="dib">${dibujo(id,m==='m',ch)}</div><div>${m==='l'?`<ol>${f.L.map((l,i)=>`<li data-i="${i}"><span class="nn">${i+1}</span><span><b>${nom(l)}.</b> ${l[6]}</span></li>`).join('')}</ol>`:
  `<ol>${f.L.map((l,i)=>{const v=ans[i]||'',ok=acierta(id,l,v);return `<li data-i="${i}" class="${cor?(ok?'si':'mal'):''}"><span class="nn" style="margin-top:8px">${i+1}</span><span><input id="m-${id}-${i}" data-k="${i}" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${f.t}, número ${i+1}">${cor?`<span class="fb">${ok?'Bien':'Es: '+nom(l)}</span>`:''}</span></li>`}).join('')}</ol>${banco[id]?`<div class="chips">${banco[id].map(t=>`<button data-w="${esc(t)}">${t}</button>`).join('')}</div>`:''}<div class="row" style="margin-top:10px"><button class="go" data-a="c">Corregir</button><button data-a="b">${banco[id]?'Ocultar palabras':'Banco de palabras'}</button><button data-a="r">Borrar</button></div>${cor?`<p role="status"><b>${f.L.filter((l,i)=>acierta(id,l,ans[i]||'')).length} de ${f.L.length}</b> correctos.</p>`:''}`}</div></div>`};
 const figs=root=>root.querySelectorAll('[data-fig]').forEach(pinta);
 let ancho=innerWidth<620;addEventListener('resize',()=>{const n=innerWidth;if(n!==ancho){ancho=n;clearTimeout(window.rz);window.rz=setTimeout(()=>{if(!document.activeElement.matches('input,textarea'))document.querySelectorAll('section:not([hidden]) [data-fig]').forEach(pinta);lineas()},150)}});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-fig]');if(!el)return;const id=el.dataset.fig,b=e.target.closest('button'),n=e.target.closest('.num');
  if(n){el.querySelectorAll('li').forEach(l=>l.classList.toggle('on',l.dataset.i===n.dataset.n));const q=el.querySelector(`#m-${id}-${n.dataset.n}`);if(q)q.focus();return}
  if(!b)return;const D=b.dataset;
- if(D.m)modo[id]=D.m;else if(D.a==='c')banco[id+'c']=true;else if(D.a==='b')banco[id]=banco[id]?null:shuf(FIGS[id].L.map(nom));else if(D.a==='r'){S.mudo[id]={};banco[id+'c']=false}
+ if(D.e)esq[id]=!esq[id];else if(D.m)modo[id]=D.m;else if(D.a==='c')banco[id+'c']=true;else if(D.a==='b')banco[id]=banco[id]?null:shuf(FIGS[id].L.map(nom));else if(D.a==='r'){S.mudo[id]={};banco[id+'c']=false}
  else if(D.w){const L=FIGS[id].L,a=S.mudo[id];let k=foco[id];if(k==null||(a[k]||'')!=='')k=L.findIndex((_,i)=>!(a[i]||''));if(k<0)return;a[k]=D.w;foco[id]=null;save();pinta(el);return}
  save();pinta(el)});
 document.addEventListener('focusin',e=>{const el=e.target.closest('[data-fig]');if(el&&e.target.dataset.k)foco[el.dataset.fig]=+e.target.dataset.k});
@@ -115,6 +115,6 @@ const ruta=()=>{const h=location.hash.slice(1),m=h.match(/^eje-([1-5])$/),v=m?'e
  document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+(v==='plan'?'plan':h);if(on){a.setAttribute('aria-current','page');const n=a.parentNode;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2}else a.removeAttribute('aria-current')});
  $('v-eje').innerHTML='';$('galeria').innerHTML='';
  if(m)verEje(m[1]-1);else if(v==='lam')verLam();else if(v==='ex'){if(!S.sim)arma();else verSim();if(!bol)saca();verOral()}else verPlan();scrollTo(0,0)};
-$('heroPic').innerHTML=`<svg viewBox="215 35 470 445" role="img" aria-label="Dibujo de una célula animal">${FIGS.animal.d()}</svg>`;
+$('heroPic').innerHTML=`<svg viewBox="215 35 470 445" role="img" aria-label="Modelo de una célula animal">${real('animal')}</svg>`;
 addEventListener('hashchange',ruta);ruta();
 }
