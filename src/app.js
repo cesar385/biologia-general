@@ -129,11 +129,12 @@ const tickEn=()=>{const s=Math.floor((Date.now()-en0)/1000),m=s/60,G=guion(...S.
 $('bEn').addEventListener('click',()=>{if(en0){paraEn();document.querySelectorAll('.gb').forEach(d=>d.classList.remove('hoy'))}else{en0=Date.now();$('bEn').textContent='Terminar ensayo';enT=setInterval(tickEn,1000);tickEn()}});
 
 /* ---------- navegación ---------- */
-const ruta=()=>{const h=location.hash.slice(1),m=h.match(/^eje-([1-5])$/),v=m?'eje':h==='laminas'?'lam':h==='relaciones'?'rel':h==='examen'?'ex':'plan';
- for(const x of['plan','eje','lam','rel','ex'])$('v-'+x).hidden=x!==v;
+/*RA*/
+const ruta=()=>{const h=location.hash.slice(1);if(h.startsWith('model-viewer'))return;const m=h.match(/^eje-([1-5])$/),v=m?'eje':h==='laminas'?'lam':h==='relaciones'?'rel':h==='examen'?'ex':h==='ra'?'ra':'plan';
+ for(const x of['plan','eje','lam','rel','ex','ra'])$('v-'+x).hidden=x!==v;
  document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+(v==='plan'?'plan':h);if(on){a.setAttribute('aria-current','page');const n=a.parentNode;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2}else a.removeAttribute('aria-current')});
- $('v-eje').innerHTML='';$('galeria').innerHTML='';
- if(m)verEje(m[1]-1);else if(v==='lam')verLam();else if(v==='rel'){verRel();cadena(true)}else if(v==='ex'){if(!S.sim)arma();else verSim();if(!bol)saca();verOral()}else verPlan();scrollTo(0,0);if(m&&salto!=null){$('tema-'+salto).scrollIntoView();salto=null}};
+ $('v-eje').innerHTML='';$('raCaja').innerHTML='';$('galeria').innerHTML='';
+ if(m)verEje(m[1]-1);else if(v==='lam')verLam();else if(v==='rel'){verRel();cadena(true)}else if(v==='ra')verRA();else if(v==='ex'){if(!S.sim)arma();else verSim();if(!bol)saca();verOral()}else verPlan();scrollTo(0,0);if(m&&salto!=null){$('tema-'+salto).scrollIntoView();salto=null}};
 $('heroPic').innerHTML=`<svg viewBox="215 35 470 445" role="img" aria-label="Modelo de una célula animal">${real('animal')}</svg>`;
 addEventListener('hashchange',ruta);ruta();
 }

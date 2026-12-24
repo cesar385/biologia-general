@@ -1,5 +1,6 @@
 import bpy,bmesh,math,random,os
 from mathutils import Vector,Matrix,Euler,noise
+LOW=bool(os.environ.get('LOW'))
 W=lambda x,y,d=0:Vector(((x-450)/100,d,(260-y)/100))
 def reset(tilt=0,seed=1):
     bpy.ops.wm.read_factory_settings(use_empty=True); random.seed(seed); MATS.clear()
@@ -54,7 +55,7 @@ def blob(c,r,m,seg=32,wob=0,ws=1.5,rot=0,cut=None,keep=None,sup=2):
         v.co=Vector((p.x*r[0]*f,p.y*r[1]*f,p.z*r[2]*f))
     me=bpy.data.meshes.new('b'); bm.to_mesh(me); bm.free(); o=link(me,m); o.location=c; o.rotation_euler=(0,rot,0); return o
 def tube(pts,r,m,cyc=False,res=6,radii=None,smooth=True):
-    cu=bpy.data.curves.new('t','CURVE'); cu.dimensions='3D'; cu.bevel_depth=r; cu.bevel_resolution=res; cu.use_fill_caps=True; cu.resolution_u=8
+    cu=bpy.data.curves.new('t','CURVE'); cu.dimensions='3D'; cu.bevel_depth=r; cu.bevel_resolution=min(res,1) if LOW else res; cu.use_fill_caps=True; cu.resolution_u=4 if LOW else 8
     if smooth and len(pts)>2:
         s=cu.splines.new('BEZIER'); s.bezier_points.add(len(pts)-1)
         for i,p in enumerate(pts):
@@ -70,7 +71,7 @@ def cyl(a,b,r,m,r2=None,seg=40,bv=0):
 def box(c,s,m,bv=.05,rot=0):
     bm=bmesh.new(); bmesh.ops.create_cube(bm,size=1); bmesh.ops.scale(bm,verts=bm.verts,vec=s); me=bpy.data.meshes.new('x'); bm.to_mesh(me); bm.free(); o=link(me,m); o.location=c; o.rotation_euler=(0,rot,0); bev(o,bv,5); return o
 def dots(ps,r,m):
-    bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=2,radius=1); me=bpy.data.meshes.new('d'); bm.to_mesh(me); bm.free(); me.materials.append(m); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons))
+    bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=LOW and 1 or 2,radius=1); me=bpy.data.meshes.new('d'); bm.to_mesh(me); bm.free(); me.materials.append(m); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons))
     for i,p in enumerate(ps):
         o=bpy.data.objects.new('d',me); bpy.context.scene.collection.objects.link(o); q=r[i] if hasattr(r,'__len__') else r; o.location=p; o.scale=(q,q,q)
 def ribbon(pts,d0,d1,t,m):
@@ -145,4 +146,4 @@ def celula(x,y,a,b,col='#f6a9c0',col2=None,th=.05,dep=.5,inner='#fde3ea'):
     o=blob(W(x,y),(a/100,dep,b/100),mat(col,bump=.35,bs=10,col2=col2),cut=0,seg=40,wob=.02); solid(o,th,-1)
     blob(W(x,y,.05),(a/100-.03,dep*.85,b/100-.03),mat(inner,sss=.5,bump=.15,bs=5),cut=0,seg=36)
 def render(n):
-    s=bpy.context.scene; s.render.filepath=f'//out/{n}.png' if bpy.data.filepath else os.path.abspath(f'out/{n}.png'); s.render.image_settings.file_format='PNG'; s.render.image_settings.color_mode='RGBA'; bpy.ops.render.render(write_still=True)
+    s=bpy.context.scene; s.render.filepath=f'/home/claude/r3d/out/{n}.png'; s.render.image_settings.file_format='PNG'; s.render.image_settings.color_mode='RGBA'; bpy.ops.render.render(write_still=True)
