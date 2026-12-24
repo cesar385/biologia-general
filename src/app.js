@@ -1,6 +1,6 @@
 {
 const $=i=>document.getElementById(i),KEY='bio-libre-1';
-let S={done:{},ini:'',fin:'',dias:[1,2,3,4,5,6],q:{},mudo:{},txt:{},chk:{},pend:false,sim:null,or:[3,2,120]};
+let S={done:{},ini:'',fin:'',dias:[1,2,3,4,5,6],q:{},mudo:{},txt:{},chk:{},pend:false,sim:null,or:[3,2,120],rs:'3-2'};
 const merge=o=>{if(o&&typeof o==='object')for(const k in S)if(k in o&&o[k]!=null)S[k]=o[k]};
 try{merge(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -41,8 +41,9 @@ document.addEventListener('input',e=>{const t=e.target,el=t.closest('[data-fig]'
 /* ---------- mapas ---------- */
 const COL=[K.red,K.db,'#c98a12',K.dg,K.vio,K.or];
 const mapa=m=>`<div class="map" id="mapa"><svg aria-hidden="true"></svg><div class="root">${m.r}</div>${m.b.map((b,i)=>`<div class="ram" style="--c:${COL[i]};grid-column:${i%2?3:1};grid-row:${Math.floor(i/2)+1}"><button aria-expanded="true">${b[0]}</button><ul>${b[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`;
-const lineas=()=>{const m=$('mapa');if(!m||!m.clientWidth)return;const o=m.getBoundingClientRect(),r=m.querySelector('.root').getBoundingClientRect(),una=getComputedStyle(m).gridTemplateColumns.split(' ').length<2;
- m.firstChild.innerHTML=[...m.querySelectorAll('.ram')].map((n,i)=>{const b=n.getBoundingClientRect(),y=b.top-o.top+(una?24:b.height/2);let d;if(una)d=`M12 ${r.bottom-o.top}V${y-14}Q12 ${y} 26 ${y}`;else{const L=i%2===0,x1=(L?r.left+14:r.right-14)-o.left,y1=r.top+r.height/2-o.top+(Math.floor(i/2)-1)*34,x2=(L?b.right:b.left)-o.left,c=(x1+x2)/2;d=`M${x1} ${y1}C${c} ${y1} ${c} ${y} ${x2} ${y}`}return `<path d="${d}" fill="none" stroke="${COL[i]}" stroke-width="5" stroke-linecap="round"/>`}).join('')};
+const lineas=()=>{traza($('mapa'),COL);traza($('mapaR'),null)};
+const traza=(m,C)=>{if(!m||!m.clientWidth||!m.querySelector('.root'))return;const o=m.getBoundingClientRect(),r=m.querySelector('.root').getBoundingClientRect(),una=getComputedStyle(m).gridTemplateColumns.split(' ').length<2;
+ m.firstChild.innerHTML=[...m.querySelectorAll('.ram')].map((n,i)=>{const b=n.getBoundingClientRect(),y=b.top-o.top+(una?24:b.height/2);let d;if(una)d=`M12 ${r.bottom-o.top}V${y-14}Q12 ${y} 26 ${y}`;else{const L=i%2===0,x1=(L?r.left+14:r.right-14)-o.left,y1=r.top+r.height/2-o.top+(Math.floor(i/2)-1)*34,x2=(L?b.right:b.left)-o.left,c=(x1+x2)/2;d=`M${x1} ${y1}C${c} ${y1} ${c} ${y} ${x2} ${y}`}return `<path d="${d}" fill="none" stroke="${C?C[i]:n.dataset.c}" stroke-width="5" stroke-linecap="round"/>`}).join('')};
 
 /* ---------- cuestionarios ---------- */
 const orden={};
@@ -58,11 +59,11 @@ document.addEventListener('change',e=>{const c=e.target.dataset.chk;if(c){S.chk[
 /* ---------- eje ---------- */
 const tabla=t=>`<table class="${t[0].length>3?'stack':''}"><thead><tr>${t[0].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${t.slice(1).map(r=>`<tr>${r.map((c,i)=>`<td data-l="${t[0][i]||''}">${i?c:`<b>${c}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const verEje=n=>{eje=n;const E=EJES[n];$('v-eje').innerHTML=`<div class="band head"><div class="in"><h2>Eje ${E.n}. ${E.t}</h2><p>${E.s}</p><div class="row"><button data-ir="s-tem">Temas</button><button data-ir="s-map">Mapa mental</button><button data-ir="s-qui">Cuestionario</button><button data-ir="s-dev">Para desarrollar</button></div><div class="falta"><b>Lo que no cubre tu Curtis.</b> ${E.falta}</div><ol id="idx">${E.temas.map((t,k)=>`<li><a href="#" data-tema="${k}">${t.t}</a></li>`).join('')}</ol></div></div>
-<div class="band" id="s-tem"><div class="in">${E.temas.map((t,k)=>`<article class="tema" id="tema-${k}"><div><h3>${t.t}</h3><div class="pg">${t.p?'Curtis, PDF p. '+t.p:'No está en tu PDF'}</div></div><div><div class="lee">${t.d}</div>${t.tb?tabla(t.tb):''}<div class="rep"><b>Para repasar</b><ul>${t.c.map(x=>`<li>${x}</li>`).join('')}</ul></div>${t.ojo?`<div class="ojo"><b>Ojo:</b> ${t.ojo}</div>`:''}</div><div class="tfig">${t.f.map(figHTML).join('')}</div></article>`).join('')}</div></div>
+<div class="band" id="s-tem"><div class="in">${E.temas.map((t,k)=>`<article class="tema" id="tema-${k}"><div><h3>${t.t}</h3><div class="pg">${t.p?'Curtis, PDF p. '+t.p:'No está en tu PDF'}</div><a class="lk" style="display:inline-block;padding:10px 0" href="#relaciones" data-rel="${n}-${k}">Relacionar con el resto</a></div><div><div class="lee">${t.d}</div>${t.tb?tabla(t.tb):''}<div class="rep"><b>Para repasar</b><ul>${t.c.map(x=>`<li>${x}</li>`).join('')}</ul></div>${t.ojo?`<div class="ojo"><b>Ojo:</b> ${t.ojo}</div>`:''}</div><div class="tfig">${t.f.map(figHTML).join('')}</div></article>`).join('')}</div></div>
 <div class="band alt" id="s-map"><div class="in"><div class="row" style="justify-content:space-between"><h2>Mapa mental</h2><button id="bTap" aria-pressed="false">Tapar las hojas</button></div><p>Tapá las hojas, decí en voz alta qué va en cada rama y tocá su título para comprobar.</p>${mapa(E.mapa)}</div></div>
 <div class="band" id="s-qui"><div class="in"><h2>Cuestionario</h2><div class="row" style="margin:12px 0"><span id="qres" style="font-weight:600"></span><button id="bMal">Rehacer las que fallé</button><button id="bCero">Empezar de cero</button></div><div id="quiz"></div></div></div>
 <div class="band alt" id="s-dev"><div class="in"><h2>Para desarrollar por escrito</h2><p>Respondé como en el examen y después tildá los puntos que incluiste.</p>${E.dev.map((_,i)=>desa(n,i)).join('')}</div></div>`;pintaQuiz();figs($('v-eje'));requestAnimationFrame(lineas)};
-$('v-eje').addEventListener('click',e=>{const l=e.target.closest('[data-tema]');if(l){e.preventDefault();$('tema-'+l.dataset.tema).scrollIntoView();return}const b=e.target.closest('button');if(!b)return;
+$('v-eje').addEventListener('click',e=>{const rr=e.target.closest('[data-rel]');if(rr){S.rs=rr.dataset.rel;save();return}const l=e.target.closest('[data-tema]');if(l){e.preventDefault();$('tema-'+l.dataset.tema).scrollIntoView();return}const b=e.target.closest('button');if(!b)return;
  if(b.dataset.ir)$(b.dataset.ir).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
  else if(b.id==='bTap'){const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);b.textContent=v?'Mostrar las hojas':'Tapar las hojas';document.querySelectorAll('.ram').forEach(r=>{r.classList.toggle('tap',v);r.firstChild.setAttribute('aria-expanded',!v)})}
  else if(b.parentNode.classList.contains('ram')){const t=b.parentNode.classList.toggle('tap');b.setAttribute('aria-expanded',!t)}
@@ -99,6 +100,25 @@ $('bSim').addEventListener('click',arma);
 let hasta=0,queda=5400e3,tic=0;const pintaR=()=>{const q=Math.max(0,hasta?hasta-Date.now():queda),s=Math.ceil(q/1000);$('reloj').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(!q&&hasta){clearInterval(tic);hasta=0;queda=5400e3;$('reloj').textContent='Tiempo cumplido';$('bRel').textContent='Reiniciar reloj'}};
 $('bRel').addEventListener('click',()=>{if(hasta){queda=hasta-Date.now();hasta=0;clearInterval(tic);$('bRel').textContent='Seguir'}else{hasta=Date.now()+queda;tic=setInterval(pintaR,500);$('bRel').textContent='Pausar'}pintaR()});
 
+/* ---------- relacionar ---------- */
+const largo=id=>{const [e,t]=id.split('-');return EJES[e].temas[t].t};
+const opts=EJES.map((E,e)=>`<optgroup label="Eje ${E.n}. ${PRE[e]}">${E.temas.map((t,i)=>`<option value="${e}-${i}">${t.t}</option>`).join('')}</optgroup>`).join('');
+$('rSel').innerHTML=$('rA').innerHTML=$('rB').innerHTML=opts;$('rA').value='1-5';$('rB').value='4-8';
+$('ley').innerHTML=EJES.map((E,e)=>`<span><i style="background:${CE[e]}"></i>Eje ${E.n}, ${PRE[e].toLowerCase()}</span>`).join('');
+$('hilos').innerHTML=HILOS.map(h=>`<div class="hilo"><div><h3>${h[0]}</h3><div class="mut">${h[1]}</div></div><ul style="margin:0">${h[2].map((x,e)=>`<li><b>Eje ${EJES[e].n}:</b> ${x}.</li>`).join('')}</ul></div>`).join('');
+let tapR=false;
+const verRel=()=>{const id=S.rs in vecinos?S.rs:'3-2',[e,t]=id.split('-').map(Number);$('rSel').value=id;$('rueda').innerHTML=rueda(id);const sc=$('rueda').parentNode;sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;
+ $('mapaR').className='map'+(tapR?' tapR':'');$('mapaR').innerHTML=`<svg aria-hidden="true"></svg><div class="root" style="background:${CE[e]}"><span>${nomT(e,t)}</span></div>${deTema(e,t).map((g,i)=>`<div class="ram" data-c="${CE[g.eje]}" style="--c:${CE[g.eje]};grid-column:${i%2?3:1};grid-row:${Math.floor(i/2)+1};padding-top:10px"><b style="font:700 18px Gabarito,sans-serif">Eje ${EJES[g.eje].n}. ${PRE[g.eje]}</b>${g.rel.map(r=>`<div class="rl"><button data-ir-t="${r.v}">${largo(r.v)}</button><p>${r.x}</p></div>`).join('')}</div>`).join('')}`;requestAnimationFrame(lineas)};
+const elige=(id,baja)=>{S.rs=id;save();verRel();if(baja)$('r-map').scrollIntoView()};
+$('rueda').addEventListener('click',e=>{const n=e.target.closest('[data-t]');if(n)elige(n.dataset.t)});
+$('rSel').addEventListener('change',e=>elige(e.target.value));
+$('mapaR').addEventListener('click',e=>{const b=e.target.closest('[data-ir-t]');if(b)return elige(b.dataset.irT,true);const p=e.target.closest('.rl p');if(p)p.classList.toggle('ve')});
+$('rTap').addEventListener('click',e=>{tapR=!tapR;e.target.setAttribute('aria-pressed',tapR);e.target.textContent=tapR?'Mostrar las explicaciones':'Tapar las explicaciones';verRel()});
+let salto=null;$('rLeer').addEventListener('click',()=>{const [e,t]=S.rs.split('-');salto=t;location.hash='#eje-'+(+e+1)});
+const cadena=v=>{const a=$('rA').value,b=$('rB').value,c=camino(a,b),caj=id=>`<b style="background:${CE[id[0]]}">${largo(id)}</b>`;$('cad').innerHTML=a===b?'<p>Elegí dos temas distintos.</p>':!v?caj(a)+'<p>¿Cómo los unirías? Pensalo un minuto y después mirá una respuesta posible.</p>'+caj(b):c.map((id,i)=>caj(id)+(i<c.length-1?`<p>${conDe(id,c[i+1],true)}</p>`:'')).join('')};
+for(const i of['rA','rB'])$(i).addEventListener('change',()=>cadena(false));$('rVer').addEventListener('click',()=>cadena(true));
+$('rAz').addEventListener('click',()=>{const ks=shuf(Object.keys(vecinos));$('rA').value=ks[0];$('rB').value=ks.find(k=>k[0]!==ks[0][0]);cadena(false)});
+
 /* ---------- exposición oral ---------- */
 let en0=0,enT=0;
 const verOral=()=>{const [a,b,T]=S.or;$('orA').value=a;$('orB').value=b;$('orT').value=T;$('guion').innerHTML=guion(a,b,T).map((g,i)=>`<div class="gb" data-g="${i}"><div class="gm">${g.d}–${g.h} min</div><div><h3>${g.tit}</h3><p>${g.txt}</p><p class="mut">Pizarrón: ${g.dib}.</p></div></div>`).join('')};
@@ -109,11 +129,11 @@ const tickEn=()=>{const s=Math.floor((Date.now()-en0)/1000),m=s/60,G=guion(...S.
 $('bEn').addEventListener('click',()=>{if(en0){paraEn();document.querySelectorAll('.gb').forEach(d=>d.classList.remove('hoy'))}else{en0=Date.now();$('bEn').textContent='Terminar ensayo';enT=setInterval(tickEn,1000);tickEn()}});
 
 /* ---------- navegación ---------- */
-const ruta=()=>{const h=location.hash.slice(1),m=h.match(/^eje-([1-5])$/),v=m?'eje':h==='laminas'?'lam':h==='examen'?'ex':'plan';
- for(const x of['plan','eje','lam','ex'])$('v-'+x).hidden=x!==v;
+const ruta=()=>{const h=location.hash.slice(1),m=h.match(/^eje-([1-5])$/),v=m?'eje':h==='laminas'?'lam':h==='relaciones'?'rel':h==='examen'?'ex':'plan';
+ for(const x of['plan','eje','lam','rel','ex'])$('v-'+x).hidden=x!==v;
  document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+(v==='plan'?'plan':h);if(on){a.setAttribute('aria-current','page');const n=a.parentNode;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2}else a.removeAttribute('aria-current')});
  $('v-eje').innerHTML='';$('galeria').innerHTML='';
- if(m)verEje(m[1]-1);else if(v==='lam')verLam();else if(v==='ex'){if(!S.sim)arma();else verSim();if(!bol)saca();verOral()}else verPlan();scrollTo(0,0)};
+ if(m)verEje(m[1]-1);else if(v==='lam')verLam();else if(v==='rel'){verRel();cadena(true)}else if(v==='ex'){if(!S.sim)arma();else verSim();if(!bol)saca();verOral()}else verPlan();scrollTo(0,0);if(m&&salto!=null){$('tema-'+salto).scrollIntoView();salto=null}};
 $('heroPic').innerHTML=`<svg viewBox="215 35 470 445" role="img" aria-label="Modelo de una célula animal">${real('animal')}</svg>`;
 addEventListener('hashchange',ruta);ruta();
 }

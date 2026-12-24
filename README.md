@@ -1,6 +1,6 @@
 # Biología general, examen libre
 
-Plan de estudio interactivo para rendir Biología general como estudiante libre: cinco ejes del programa, 44 temas desarrollados, mapas mentales, 82 láminas (56 con vista realista en 3D) con gráfico mudo, cuestionarios, simulacro escrito y guion para la exposición oral.
+Plan de estudio interactivo para rendir Biología general como estudiante libre: cinco ejes del programa, 44 temas desarrollados, mapas mentales, un mapa que relaciona los 44 temas entre sí, 82 láminas (56 con vista realista en 3D) con gráfico mudo, cuestionarios, simulacro escrito y guion para la exposición oral.
 
 - `index.html`: la página completa. Se abre con doble clic, sin instalar nada.
 - `biologia-general-contenidos.pdf`: el mismo contenido para leer o imprimir.
@@ -12,7 +12,7 @@ Las páginas citadas corresponden al PDF del Curtis usado para estudiar, que no 
 
 ## Modificar el contenido
 
-Los textos están en `src/desarrollo.js`; los resúmenes, cuestionarios y sesiones, en `src/data.js`; las láminas, en `src/figs.js`, `src/figs2.js` y `src/figs3.js`; la exposición oral, en `src/oral.js`.
+Los textos están en `src/desarrollo.js`; los resúmenes, cuestionarios y sesiones, en `src/data.js`; las láminas, en `src/figs.js`, `src/figs2.js` y `src/figs3.js`; las relaciones entre temas, en `src/relaciones.js`; la exposición oral, en `src/oral.js`.
 
 ```
 cd src

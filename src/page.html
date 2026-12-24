@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Biología general libre</title>
-<meta name="claude:search" content="Plan de estudio interactivo de Biología general para rendir el examen libre, con el Curtis como libro principal. Tiene un cronograma que se reacomoda según la fecha de examen, el desarrollo completo de cada tema para leer, mapas mentales, láminas que se convierten en gráficos mudos, cuestionarios, simulacro escrito y un armador de exposición oral de dos unidades con tiempos. Colores rosa y violeta de preparado histológico.">
+<meta name="claude:search" content="Plan de estudio interactivo de Biología general para rendir el examen libre, con el Curtis como libro principal. Tiene un cronograma que se reacomoda según la fecha de examen, el desarrollo completo de cada tema para leer, mapas mentales, láminas que se convierten en gráficos mudos, cuestionarios, simulacro escrito un mapa que relaciona cada tema con el resto y un armador de exposición oral de dos unidades con tiempos. Colores rosa y violeta de preparado histológico.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap">
 <style>
@@ -21,7 +21,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{tex
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--deep);display:flex;gap:4px;padding:6px max(5vw,16px)}nav a{flex:none;color:#f0e4ff;text-decoration:none;padding:9px 13px;border-radius:9px;font-weight:600;font-size:15.5px}nav a[aria-current]{background:#fbd3de;color:#2a1650}
 </style>
-<nav class="scroll" aria-label="Secciones"><a href="#plan">Plan</a><a href="#eje-1">Eje I</a><a href="#eje-2">Eje II</a><a href="#eje-3">Eje III</a><a href="#eje-4">Eje IV</a><a href="#eje-5">Eje V</a><a href="#laminas">Láminas</a><a href="#examen">Examen</a></nav>
+<nav class="scroll" aria-label="Secciones"><a href="#plan">Plan</a><a href="#eje-1">Eje I</a><a href="#eje-2">Eje II</a><a href="#eje-3">Eje III</a><a href="#eje-4">Eje IV</a><a href="#eje-5">Eje V</a><a href="#relaciones">Relacionar</a><a href="#laminas">Láminas</a><a href="#examen">Examen</a></nav>
 <main>
 <section id="v-plan">
 <style>
@@ -60,10 +60,21 @@ textarea{min-height:120px;margin-top:10px;resize:vertical}.chk label{display:fle
 </style>
 <section id="v-eje" hidden></section>
 <section id="v-lam" hidden><div class="band head"><div class="in"><h2>Todas las láminas</h2><p>Estudiá primero la lámina con nombres y después pasala a gráfico mudo. Se aceptan sinónimos y no importan las tildes. Las vistas realistas son modelos 3D: los colores son ilustrativos y los tamaños no están a escala. Con «Ver esquema» tenés la versión simple, ideal para copiar en el pizarrón.</p><div class="row" id="filtro"></div></div></div><div class="band"><div class="in" id="galeria"></div></div></section>
+<section id="v-rel" hidden>
+<style>select{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:10px;min-height:44px;padding:8px 10px;width:100%;font-size:16px}.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}.tres label{font-weight:600;font-size:15px}.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:16px;padding:0;list-style:none}.pasos b{display:block;font:700 19px Gabarito,sans-serif}#rueda{max-width:860px;margin:12px auto 0}#rueda svg{width:100%;min-width:620px;display:block}.ley{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;font-size:15px}.ley i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+#mapaR .root{grid-row:1/3}.rl{padding:9px 0;border-top:1px solid var(--line);font-size:16px}.rl button{min-height:44px;padding:4px 0;border:0;font-weight:700;color:var(--vio);text-align:left}.rl p{margin:0;transition:filter .2s}.tapR .rl p{filter:blur(7px);user-select:none}.tapR .rl p.ve{filter:none}
+.cad{display:grid;gap:0;margin-top:18px;max-width:820px}.cad>b{display:block;border-radius:12px;padding:12px 16px;color:#fff;font:700 19px Gabarito,sans-serif}.cad>p{margin:0;padding:12px 16px 12px 22px;border-left:5px solid var(--line);margin-left:26px}
+.hilo{display:grid;grid-template-columns:230px minmax(0,1fr);gap:6px 32px;padding:20px 0;border-top:2px solid var(--line)}@media(max-width:680px){.hilo{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){#mapaR .root{grid-row:auto}}</style>
+<div class="band head"><div class="in"><h2>Relacionar cualquier tema con el resto</h2><p>En el oral elegís dos unidades y tenés que conectarlas con todo lo demás. Acá cada uno de los 44 temas tiene al menos una relación explicada con cada uno de los otros ejes.</p><ol class="pasos"><li><b>Nombrá el puente</b>¿Qué comparten los dos temas? Una molécula, un proceso, una idea o una historia.</li><li><b>Explicá el mecanismo</b>No alcanza con «está relacionado»: decí cómo uno produce, limita o explica al otro.</li><li><b>Da un ejemplo</b>Uno solo, concreto y si podés, regional.</li><li><b>Volvé a tu tema</b>«Por eso, al estudiar… también entendemos…».</li></ol></div></div>
+<div class="band"><div class="in"><h2>Mapa general</h2><p>Tocá un tema para ver sus conexiones. Cada color es un eje y cada línea, una relación explicada más abajo.</p><div class="ley" id="ley"></div><div class="scroll"><div id="rueda"></div></div></div></div>
+<div class="band alt" id="r-map"><div class="in"><h2>Mapa mental del tema</h2><div class="tres" style="max-width:520px"><label for="rSel">Tema elegido<select id="rSel"></select></label></div><div class="row"><button id="rTap" aria-pressed="false">Tapar las explicaciones</button><button id="rLeer">Leer este tema</button></div><div id="mapaR" class="map"></div></div></div>
+<div class="band"><div class="in"><h2>Unir dos temas</h2><p>Elegí dos temas, o pedí dos al azar, y encontrá el camino más corto entre ellos. Intentalo vos antes de mirar.</p><div class="tres"><label for="rA">Desde<select id="rA"></select></label><label for="rB">Hasta<select id="rB"></select></label></div><div class="row"><button id="rAz">Dos temas al azar</button><button class="go" id="rVer">Mostrar cómo se unen</button></div><div class="cad" id="cad" aria-live="polite"></div></div></div>
+<div class="band alt"><div class="in"><h2>Seis hilos para salir de cualquier apuro</h2><p>Si te piden una relación que no preparaste, elegí uno de estos hilos, hacé su pregunta sobre el tema y seguilo por los ejes.</p><div id="hilos" style="margin-top:14px"></div></div></div>
+</section>
 <section id="v-ex" hidden>
 <style>.bol{background:var(--deep);color:#fff;border-radius:18px;padding:26px;margin-top:16px;max-width:820px}.bol .sm{color:#d9c8f0}.bol h3{font-size:27px}.reloj{font:700 34px Gabarito,sans-serif;font-variant-numeric:tabular-nums}</style>
 <div class="band head"><div class="in"><h2>Simulacro de examen</h2><p>Rendís escrito y oral el mismo día, el 1 de marzo de 2027. En el oral exponés dos unidades a elección, durante una hora y media o dos horas, y las relacionás con el resto del programa.</p></div></div>
-<style>.gb{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 24px;padding:16px 12px;border-top:1px solid var(--line)}.gm{font:700 18px Gabarito,sans-serif}.gb p{margin:.3em 0}select{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:10px;min-height:44px;padding:8px 10px;width:100%;font-size:16px}.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}.tres label{font-weight:600;font-size:15px}@media(max-width:600px){.gb{grid-template-columns:minmax(0,1fr)}}</style>
+<style>.gb{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 24px;padding:16px 12px;border-top:1px solid var(--line)}.gm{font:700 18px Gabarito,sans-serif}.gb p{margin:.3em 0}@media(max-width:600px){.gb{grid-template-columns:minmax(0,1fr)}}</style>
 <div class="band"><div class="in"><h2>Oral: tu exposición</h2><p>Elegí dos unidades y la página arma el guion con tiempos, esquemas y relaciones. Te sugiero <b>célula y evolución</b>: tienen contenido de sobra para dos horas y son las que más fácil se conectan con las demás.</p>
 <div class="tres"><label for="orA">Primera unidad<select id="orA"></select></label><label for="orB">Segunda unidad<select id="orB"></select></label><label for="orT">Duración<select id="orT"><option value="90">1 hora 30 minutos</option><option value="120">2 horas</option></select></label></div>
 <div class="row" style="margin-bottom:16px"><button class="go" id="bEn">Empezar ensayo</button><b id="enR" style="font-variant-numeric:tabular-nums"></b></div><div id="guion"></div></div></div>
@@ -73,6 +84,7 @@ textarea{min-height:120px;margin-top:10px;resize:vertical}.chk label{display:fle
 <script>
 /*DATA*/
 /*DES*/
+/*RELA*/
 /*ORAL*/
 /*FIGS*/
 /*FIGS2*/
