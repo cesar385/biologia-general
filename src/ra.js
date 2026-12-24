@@ -4,7 +4,8 @@ BASE=location.protocol.startsWith('http')?'modelos/':SITIO+'modelos/',
 CEL=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent)),
 RA={id:null,eje:-1,sin:false,visto:new Set(),lib:null,cierra:null};
 const MODS=(()=>{const o=[];EJES.forEach((e,i)=>e.temas.forEach((t,j)=>(t.f||[]).forEach(f=>{if(MOD[f]&&!o.some(m=>m.id===f))o.push({id:f,e:i,t:j,tt:t.t})})));return o})();
-const libRA=()=>RA.lib||(RA.lib=new Promise((si,no)=>{if(customElements.get('model-viewer'))return si();
+const conGL=()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2'))}catch(e){return false}};
+const libRA=()=>RA.lib||(RA.lib=new Promise((si,no)=>{if(!conGL())return no('gl');if(customElements.get('model-viewer'))return si();
  const c=[BASE+'model-viewer.min.js','https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js'],p=k=>{if(k>=c.length){RA.lib=null;return no()}const s=document.createElement('script');s.type='module';s.src=c[k];s.onload=()=>customElements.whenDefined('model-viewer').then(si);s.onerror=()=>{s.remove();p(k+1)};document.head.append(s)};p(0)}));
 const visor=(id,o={})=>{const v=document.createElement('model-viewer');v.setAttribute('src',BASE+id+'.glb');v.setAttribute('alt','Modelo 3D: '+MOD[id].t);v.setAttribute('interaction-prompt','none');v.setAttribute('camera-orbit',o.orbita||'20deg 75deg 105%');v.setAttribute('min-camera-orbit','auto auto 30%');v.setAttribute('exposure','1');v.setAttribute('loading','eager');
  if(!o.quieto){v.setAttribute('camera-controls','');v.setAttribute('touch-action',o.full?'none':'pan-y')}
@@ -12,8 +13,8 @@ const visor=(id,o={})=>{const v=document.createElement('model-viewer');v.setAttr
  if(o.ar){v.setAttribute('ar','');v.setAttribute('ar-modes','webxr scene-viewer quick-look');v.setAttribute('ar-scale','auto');v.innerHTML='<span slot="ar-button"></span>'}
  if(o.puntos)MOD[id].L.forEach((l,n)=>{const b=document.createElement('button');b.className='pt';b.slot='hotspot-'+n;b.dataset.position=`${l[1]}m ${l[2]}m ${l[3]}m`;b.dataset.n=n;b.textContent=n+1;b.setAttribute('aria-label','Punto '+(n+1)+(RA.sin?'':': '+l[0]));v.append(b)});
  return v};
-const carga=(v,caja)=>{const p=document.createElement('p');p.className='cg';p.setAttribute('role','status');p.textContent='Cargando el modelo…';caja.append(p);
- v.addEventListener('progress',e=>{const t=e.detail.totalProgress;if(t<1)p.textContent='Cargando el modelo… '+Math.round(t*100)+' %'});v.addEventListener('load',()=>p.remove());v.addEventListener('error',e=>{if(e.detail&&e.detail.type==='webglcontextlost')return;p.textContent='No se pudo cargar el modelo. Revisá la conexión y volvé a tocarlo.'})};
+const carga=(v,caja)=>{v.classList.add('esp');const p=document.createElement('p');p.className='cg';p.setAttribute('role','status');p.textContent='Cargando el modelo…';caja.append(p);
+ v.addEventListener('progress',e=>{const t=e.detail.totalProgress;if(t<1)p.textContent='Cargando el modelo… '+Math.round(t*100)+' %'});v.addEventListener('load',()=>{p.remove();v.classList.remove('esp')});v.addEventListener('error',e=>{if(e.detail&&e.detail.type==='webglcontextlost')return;p.textContent='No se pudo cargar el modelo. Revisá la conexión y volvé a tocarlo.'})};
 const avisoRA=h=>{$('raMsg').innerHTML=h;$('raMsg').hidden=!h};
 const alSitio=q=>`${q} hay que abrir la página publicada: <a href="${SITIO}#ra" target="_blank" rel="noopener">cesar385.github.io/biologia-general</a>. Desde ahí el celular te pide permiso para la cámara.`;
 
@@ -36,7 +37,7 @@ function eligeRA(id){if(id!==RA.id)RA.visto.clear();RA.id=id;avisoRA('');const m
  $('raT').textContent=MOD[id].t.replace(' (modelo 3D)','');$('raTema').textContent=`Eje ${EJES[m.e].n}: ${m.tt}`;$('raSin').setAttribute('aria-pressed',RA.sin);$('raGira').setAttribute('aria-pressed',false);
  listaRA();const c=$('raCaja');c.innerHTML='';
  const p=document.createElement('p');p.className='cg';p.textContent='Preparando el visor…';c.append(p);
- libRA().then(()=>{if(RA.id!==id||c.querySelector('model-viewer'))return;c.innerHTML='';const v=visor(id,{puntos:1,ar:1,sombra:1});v.addEventListener('ar-status',e=>{if(e.detail.status==='failed')avisoRA('La realidad aumentada no pudo arrancar en este celular. Probá con <b>Verlo con la cámara</b>, que funciona en cualquiera.')});c.append(v);carga(v,c)}).catch(()=>{p.textContent='No se pudo cargar el visor 3D. Hace falta conexión a internet: revisala y volvé a tocar el modelo.'})}
+ libRA().then(()=>{if(RA.id!==id||c.querySelector('model-viewer'))return;c.innerHTML='';const v=visor(id,{puntos:1,ar:1,sombra:1});v.addEventListener('ar-status',e=>{if(e.detail.status==='failed')avisoRA('La realidad aumentada no pudo arrancar en este celular. Probá con <b>Verlo con la cámara</b>, que funciona en cualquiera.')});c.append(v);carga(v,c)}).catch(e=>{RA.lib=null;p.textContent=e==='gl'?'Este navegador no puede mostrar gráficos 3D. Actualizalo o activá la aceleración por hardware en su configuración, o abrí la página en el celular.':'No se pudo cargar el visor 3D. Hace falta conexión a internet: revisala y volvé a tocar el modelo.'})}
 function listaRA(n=-1){$('raLista').innerHTML=MOD[RA.id].L.map((l,i)=>{const oc=RA.sin&&!RA.visto.has(i);return `<li><button data-n="${i}" aria-pressed="${i===n}"><i>${i+1}</i><span><b>${oc?'¿Qué es?':esc(l[0])}</b>${i===n&&!oc?`<small>${esc(l[4])}</small>`:''}</span></button></li>`}).join('')}
 function marcaRA(n){RA.visto.add(n);const f=document.activeElement&&document.activeElement.closest('#raLista');listaRA(n);if(f)$('raLista').querySelector(`[data-n="${n}"]`).focus();$('raCaja').querySelectorAll('.pt').forEach(b=>b.classList.toggle('on',+b.dataset.n===n))}
 
