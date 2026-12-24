@@ -18,6 +18,16 @@ const carga=(v,caja)=>{v.classList.add('esp');const p=document.createElement('p'
 const avisoRA=h=>{$('raMsg').innerHTML=h;$('raMsg').hidden=!h};
 const alSitio=q=>`${q} hay que abrir la página publicada: <a href="${SITIO}#ra" target="_blank" rel="noopener">cesar385.github.io/biologia-general</a>. Desde ahí el celular te pide permiso para la cámara.`;
 
+/* En la cámara y en realidad aumentada el modelo va limpio: solo se marca la parte elegida, con su nombre */
+const soloUna=(v,id,n)=>v.querySelectorAll('.pt').forEach(b=>{const on=+b.dataset.n===n;b.classList.toggle('on',on);b.textContent=on?MOD[id].L[n][0]:+b.dataset.n+1});
+const tiraPartes=id=>`<div class="raS" role="group" aria-label="Partes del modelo">${MOD[id].L.map((l,i)=>`<button data-n="${i}" aria-pressed="false">${esc(l[0])}</button>`).join('')}</div>`;
+const marcaTira=(d,n)=>d.querySelectorAll('.raS button').forEach(b=>{const on=+b.dataset.n===n;b.setAttribute('aria-pressed',on);if(on)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.clientWidth/2+b.offsetWidth/2});
+function panelAR(v,id){const d=document.createElement('div');d.className='raAp';d.innerHTML=`<p role="status" hidden></p>${tiraPartes(id)}<button data-p aria-pressed="false">Ver las partes</button>`;let n=-1;const t=d.querySelector('.raS'),i=d.querySelector('p');t.hidden=true;
+ const pone=k=>{n=k;soloUna(v,id,k);marcaTira(d,k);i.hidden=k<0;if(k>=0)i.innerHTML=`<b>${esc(MOD[id].L[k][0])}</b> ${esc(MOD[id].L[k][4])}`};
+ d.addEventListener('beforexrselect',e=>e.preventDefault());
+ d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if('p' in b.dataset){t.hidden=!t.hidden;b.setAttribute('aria-pressed',!t.hidden);b.textContent=t.hidden?'Ver las partes':'Ocultar las partes';if(t.hidden)pone(-1)}else pone(+b.dataset.n===n?-1:+b.dataset.n)});
+ return d}
+
 function verRA(){if(!RA.id){RA.id='animal';
   $('raEjes').innerHTML=['Todos',...EJES.map(e=>'Eje '+e.n)].map((t,i)=>`<button data-e="${i-1}">${t}</button>`).join('');
   $('raEjes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){RA.eje=+b.dataset.e;tiraRA()}});
@@ -37,7 +47,10 @@ function eligeRA(id){if(id!==RA.id)RA.visto.clear();RA.id=id;avisoRA('');const m
  $('raT').textContent=MOD[id].t.replace(' (modelo 3D)','');$('raTema').textContent=`Eje ${EJES[m.e].n}: ${m.tt}`;$('raSin').setAttribute('aria-pressed',RA.sin);$('raGira').setAttribute('aria-pressed',false);
  listaRA();const c=$('raCaja');c.innerHTML='';
  const p=document.createElement('p');p.className='cg';p.textContent='Preparando el visor…';c.append(p);
- libRA().then(()=>{if(RA.id!==id||c.querySelector('model-viewer'))return;c.innerHTML='';const v=visor(id,{puntos:1,ar:1,sombra:1});v.addEventListener('ar-status',e=>{if(e.detail.status==='failed')avisoRA('La realidad aumentada no pudo arrancar en este celular. Probá con <b>Verlo con la cámara</b>, que funciona en cualquiera.')});c.append(v);carga(v,c)}).catch(e=>{RA.lib=null;p.textContent=e==='gl'?'Este navegador no puede mostrar gráficos 3D. Actualizalo o activá la aceleración por hardware en su configuración, o abrí la página en el celular.':'No se pudo cargar el visor 3D. Hace falta conexión a internet: revisala y volvé a tocar el modelo.'})}
+ libRA().then(()=>{if(RA.id!==id||c.querySelector('model-viewer'))return;c.innerHTML='';const v=visor(id,{puntos:1,ar:1,sombra:1});let pan=null;v.addEventListener('ar-status',e=>{const st=e.detail.status;
+  if(st==='session-started'&&!pan){v.classList.add('limpio');soloUna(v,id,-1);pan=panelAR(v,id);v.append(pan)}
+  if((st==='not-presenting'||st==='failed')&&pan){pan.remove();pan=null;v.classList.remove('limpio');soloUna(v,id,-1);listaRA()}
+  if(st==='failed')avisoRA('La realidad aumentada no pudo arrancar en este celular. Probá con <b>Verlo con la cámara</b>, que funciona en cualquiera.')});c.append(v);carga(v,c)}).catch(e=>{RA.lib=null;p.textContent=e==='gl'?'Este navegador no puede mostrar gráficos 3D. Actualizalo o activá la aceleración por hardware en su configuración, o abrí la página en el celular.':'No se pudo cargar el visor 3D. Hace falta conexión a internet: revisala y volvé a tocar el modelo.'})}
 function listaRA(n=-1){$('raLista').innerHTML=MOD[RA.id].L.map((l,i)=>{const oc=RA.sin&&!RA.visto.has(i);return `<li><button data-n="${i}" aria-pressed="${i===n}"><i>${i+1}</i><span><b>${oc?'¿Qué es?':esc(l[0])}</b>${i===n&&!oc?`<small>${esc(l[4])}</small>`:''}</span></button></li>`}).join('')}
 function marcaRA(n){RA.visto.add(n);const f=document.activeElement&&document.activeElement.closest('#raLista');listaRA(n);if(f)$('raLista').querySelector(`[data-n="${n}"]`).focus();$('raCaja').querySelectorAll('.pt').forEach(b=>b.classList.toggle('on',+b.dataset.n===n))}
 
@@ -60,14 +73,21 @@ function abreRA(cls,html){const d=document.createElement('div'),antes=document.a
  const x=d.querySelector('[data-x]');x.addEventListener('click',cerrar);x.focus();return {d,fin,vive:()=>vivo,cerrar}}
 
 function camaraRA(holo){if(ENMARCO)return avisoRA(alSitio('Para usar la cámara'));avisoRA('');const id=RA.id,
- F=abreRA('cam',`<video playsinline muted autoplay></video><div class="cono" aria-hidden="true"></div><div class="mv"></div><p class="raI" role="status">Pidiendo permiso para la cámara…</p><div class="raB"><button data-x>Cerrar</button><button data-h aria-pressed="${holo}">Holograma</button><button data-g aria-pressed="false">Fijar en el lugar</button><button data-n aria-pressed="true">Puntos</button></div>`),
- d=F.d,q=s=>d.querySelector(s),I=q('.raI'),ayuda='Un dedo gira, dos dedos agrandan o mueven. Tocá un número para ver el nombre.';let hayCam=false,sel=false;
+ F=abreRA('cam',`<video playsinline muted autoplay></video><div class="cono" aria-hidden="true"></div><div class="mv"></div><p class="raI" role="status">Pidiendo permiso para la cámara…</p><div class="raB"><button data-x>Cerrar</button><button data-h aria-pressed="${holo}">Holograma</button><button data-g aria-pressed="false">Fijar en el lugar</button><button data-p aria-pressed="false">Partes</button></div>${tiraPartes(id)}`),
+ d=F.d,q=s=>d.querySelector(s),I=q('.raI'),ayuda='Un dedo gira, dos dedos agrandan o mueven. Tocá una parte del modelo para saber qué es.';let hayCam=false,sel=false;
  const di=t=>{I.textContent=t};
  d.classList.toggle('holo',holo);
  q('[data-h]').addEventListener('click',e=>e.currentTarget.setAttribute('aria-pressed',d.classList.toggle('holo')));
- q('[data-n]').addEventListener('click',e=>e.currentTarget.setAttribute('aria-pressed',!d.classList.toggle('sinp')));
+ let V=null,nS=-1;const T=q('.raS');T.hidden=true;
+ const pone=n=>{if(!V)return;nS=n;sel=n>=0;soloUna(V,id,n);marcaTira(d,n);if(n<0)return di(ayuda);const l=MOD[id].L[n];I.innerHTML=`<b>${esc(l[0])}</b> ${esc(l[4])}`};
+ q('[data-p]').addEventListener('click',e=>{T.hidden=!T.hidden;e.currentTarget.setAttribute('aria-pressed',!T.hidden);d.classList.toggle('conS',!T.hidden)});
+ T.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pone(+b.dataset.n===nS?-1:+b.dataset.n)});
+ /* Un toque corto sobre el modelo marca la parte más cercana; arrastrar solo gira */
+ const toque=v=>{let a=null,dedos=0;v.addEventListener('pointerdown',e=>{dedos=e.isPrimary?1:2;a=e.isPrimary&&!e.target.closest('.pt')?[e.clientX,e.clientY,e.timeStamp]:null});
+  v.addEventListener('pointerup',e=>{if(!a||dedos>1||Math.hypot(e.clientX-a[0],e.clientY-a[1])>9||e.timeStamp-a[2]>450)return;a=null;const h=v.positionAndNormalFromPoint(e.clientX,e.clientY);if(!h)return pone(-1);
+   let m=-1,dm=.035;MOD[id].L.forEach((l,i)=>{const x=Math.hypot(l[1]-h.position.x,l[2]-h.position.y,l[3]-h.position.z);if(x<dm){dm=x;m=i}});if(m<0){pone(-1);di('Ahí no hay una parte marcada. Probá en otro lugar o elegila en «Partes».')}else pone(m)})};
  libRA().then(()=>{if(!F.vive())return;const v=visor(id,{puntos:1,full:1,orbita:'20deg 75deg 150%'});q('.mv').append(v);carga(v,d);
-  v.addEventListener('click',e=>{const b=e.target.closest('.pt');if(!b)return;const l=MOD[id].L[b.dataset.n];sel=true;I.innerHTML=`<b>${esc(l[0])}</b> ${esc(l[4])}`;v.querySelectorAll('.pt').forEach(x=>x.classList.toggle('on',x===b))})}).catch(()=>di('No se pudo cargar el visor 3D. Revisá la conexión.'));
+  V=v;v.classList.add('limpio');v.setAttribute('disable-tap','');toque(v)}).catch(()=>di('No se pudo cargar el visor 3D. Revisá la conexión.'));
  const pide=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280}}}):Promise.reject({name:'NoHay'});
  pide.then(s=>{if(!F.vive())return s.getTracks().forEach(t=>t.stop());F.fin.push(()=>s.getTracks().forEach(t=>t.stop()));const v=q('video');v.srcObject=s;v.play().catch(()=>{});hayCam=true;if(!sel)di(ayuda)})
  .catch(e=>{const n=e&&e.name;di(n==='NotAllowedError'||n==='SecurityError'?'La cámara está bloqueada. Tocá el candado o los ajustes junto a la dirección, permití la cámara y volvé a entrar. Mientras tanto lo ves sobre fondo oscuro.':n==='NotFoundError'?'No encontré una cámara en este equipo. Lo ves sobre fondo oscuro.':n==='NoHay'?'Este navegador no deja usar la cámara acá. Abrí cesar385.github.io/biologia-general en Chrome o Safari.':'No se pudo abrir la cámara. Cerrá otras aplicaciones que la estén usando y volvé a entrar.')});
