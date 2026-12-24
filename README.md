@@ -6,6 +6,7 @@ Plan de estudio interactivo para rendir Biología general como estudiante libre:
 
 - `index.html`: la página completa. Se abre con doble clic, sin instalar nada.
 - `biologia-general-contenidos.pdf`: el mismo contenido para leer o imprimir.
+- `pdf/`: un PDF por cada uno de los 44 temas y uno por cada eje completo.
 - `laminas/`: las 56 imágenes realistas, modeladas en 3D para este proyecto.
 - `modelos/`: 24 modelos para girar, ver en realidad aumentada o como holograma (sección «En 3D»), y el visor [`<model-viewer>`](https://modelviewer.dev) de Google (Apache 2.0).
 - `modelos3d/`: los modelos de Blender en Python (paquete `bpy`).
@@ -21,5 +22,6 @@ Los textos están en `src/desarrollo.js`; los resúmenes, cuestionarios y sesion
 cd src
 python3 mkimg.py    # prepara las imágenes 3D
 python3 build.py    # genera index.html
+python3 mkpdf_temas.py  # genera un PDF por tema y por eje
 python3 mkpdf.py    # genera el PDF (necesita Playwright con Chromium y pdftotext)
 ```

@@ -1,0 +1,11 @@
+/* PDF de un tema: lectura, láminas, repaso, relaciones y gráfico mudo. Usa las funciones de print.js */
+const cuerpo=(n,k,junto)=>{const E=EJES[n],t=E.temas[k];return `<section class="${junto&&k?'eje':''}"><div class="sup">Eje ${E.n}. ${E.t}</div><h1>${t.t}</h1><div class="pg">${t.p?'Curtis, PDF p. '+t.p:'No está en tu PDF del Curtis'}</div>
+<div class="lee" style="margin-top:9pt">${t.d}</div>${t.tb?tabla(t.tb):''}<div class="rep"><b>Para repasar</b><ul>${t.c.map(x=>`<li>${x}</li>`).join('')}</ul></div>${t.ojo?`<div class="ojo"><b>Ojo:</b> ${t.ojo}</div>`:''}
+${t.f.length?`<h2>${t.f.length>1?'Láminas':'Lámina'}</h2>${t.f.map((id,i)=>`<div class="lam"><h3>${t.f.length>1?`${i+1}. `:''}${FIGS[id].t}</h3>${dib(id)}<ol>${FIGS[id].L.map(l=>`<li><b>${nom(l)}.</b> ${l[6]}</li>`).join('')}</ol></div>`).join('')}`:''}
+<h2>Relaciones con los otros ejes</h2>${deTema(n,k).map(g=>{const r=g.rel[0],[a,b]=r.v.split('-');return `<div class="rel" style="border-color:${CE[a]}"><p><b style="color:${CE[a]}">Eje ${EJES[a].n}, ${CORTO[a][b]}.</b> ${r.x}</p></div>`}).join('')}
+${t.f.length?`<div class="pb"><h2>Práctica: ${t.f.length>1?'gráficos mudos':'gráfico mudo'}</h2><p style="margin:0 0 6pt">Completá cada número sin mirar y después corregí con ${t.f.length>1?'las láminas':'la lámina'}.</p>${t.f.map((id,i)=>`<div class="mudo"><h3>${t.f.length>1?`${i+1}. `:''}${FIGS[id].t}</h3><div class="mg">${dib(id,1)}<ol>${FIGS[id].L.map(()=>'<li><i></i></li>').join('')}</ol></div></div>`).join('')}</div>`:''}</section>`};
+window.LISTA=EJES.flatMap((E,n)=>[...E.temas.map((t,k)=>({n,k,f:pdfTema(n,k),t:t.t})),{n,k:-1,f:pdfEje(n),t:`Eje ${E.n}. ${E.t}`}]);
+window.arma=(n,k)=>{const E=EJES[n];document.title=k<0?`Eje ${E.n}. ${E.t}`:E.temas[k].t;
+ document.body.innerHTML=k<0?`<section><h1>Eje ${E.n}. ${E.t}</h1><p class="lead">${E.s}</p><div class="falta"><b>Lo que no cubre tu Curtis.</b> ${E.falta}</div><h2>Temas</h2><ol>${E.temas.map(t=>`<li>${t.t}</li>`).join('')}</ol><div class="junto"><h2>Mapa mental</h2>${mapa(E.mapa)}</div></section>${E.temas.map((t,i)=>cuerpo(n,i,1)).join('').replace('<section class="">','<section class="eje">')}`:cuerpo(n,k);
+ return Promise.all([...document.querySelectorAll('image')].map(i=>i.decode?i.decode().catch(()=>{}):0))};
+}
